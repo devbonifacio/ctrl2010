@@ -52,5 +52,10 @@ docs/         GDD (design do jogo) e materiais de apoio
 ## Fases do projeto
 1. Setup + boot + desktop · 2. Janelas · 3. Sons + Painel de Controle · 4. Escola.exe (Módulo 1) · 5. BugStudio · 6. Bugue + dicas em 3 níveis · 7. Correio + missões + XP/níveis/conquistas · 8. Explorador + Buscaí + sites fake · 9. Polimento + deploy
 
+## Créditos e licenças
+- **Áudios** (música do menu e ambiente da sala): gerados com IA por **Bonifácio Jr. (BoniDev)** e licenciados sob **CC BY 4.0**. Pode usar, mas **precisa dar o crédito**: "Áudio criado por Bonifácio Jr. (BoniDev)" e, se puder, marcar o perfil [@devbonifacio](https://github.com/devbonifacio). Detalhes em [`public/audio/LICENCA.md`](public/audio/LICENCA.md).
+- **Efeitos sonoros**: sintetizados pelo código (Web Audio API), sem arquivos.
+- Todas as marcas do jogo (Buscaí, StackUnderflow, W3Escola, JanelaOS...) são paródias originais.
+
 ## Próximo (V2)
 Módulos de CSS, JavaScript e jQuery, mais sites e easter eggs, e **salas cooperativas com chat de voz** (até 6 pessoas codando juntas em tempo real). Veja o roadmap no GDD.
