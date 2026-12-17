@@ -1,0 +1,8 @@
+.sprite {
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  /* a imagem do Bugue não deve ser selecionada nem arrastada como se fosse uma foto */
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}

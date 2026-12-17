@@ -1,0 +1,129 @@
+/* Balão de dica de 2001: #FFFFE1, borda preta de 1px, cantos arredondados e "rabinho" */
+.balao {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  width: 250px;
+  padding: 8px 26px 8px 10px;
+  font: 13px/1.35 var(--fonte-ui);
+  color: #000;
+  background: #ffffe1;
+  border: 1px solid #000;
+  border-radius: 10px;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.35);
+  animation: entra 0.18s ease-out;
+}
+
+/* o balão abre pro lado em que há mais espaço */
+.paraDireita {
+  left: 0;
+}
+
+.paraEsquerda {
+  right: 0;
+}
+
+/* Rabinho: dois triângulos (um preto por trás, um amarelo por cima) formam a "ponta" com borda */
+.balao::before,
+.balao::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  border-style: solid;
+  border-color: transparent;
+}
+
+.balao::before {
+  border-width: 12px 10px 0;
+  border-top-color: #000;
+}
+
+.balao::after {
+  margin-top: -1px;
+  border-width: 11px 9px 0;
+  border-top-color: #ffffe1;
+}
+
+.paraDireita::before {
+  left: 30px;
+}
+
+.paraDireita::after {
+  left: 31px;
+}
+
+.paraEsquerda::before {
+  right: 30px;
+}
+
+.paraEsquerda::after {
+  right: 31px;
+}
+
+.texto {
+  margin: 0;
+  min-height: 1.35em;
+}
+
+.fechar {
+  position: absolute;
+  top: 3px;
+  right: 5px;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  font-size: 11px;
+  line-height: 1;
+  color: #333;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 3px;
+}
+
+.fechar:hover {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.botoes {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.botao {
+  padding: 2px 10px;
+  font: 12px var(--fonte-ui);
+  color: #000;
+  cursor: pointer;
+  background: linear-gradient(#f6f6f6, #dcdcdc 50%, #cfcfcf 51%, #e4e4e4);
+  border: 1px solid #707070;
+  border-radius: 3px;
+}
+
+.botao:hover,
+.botao:focus-visible {
+  outline: none;
+  border-color: #3c7fb1;
+  box-shadow: inset 0 0 0 1px rgba(60, 127, 177, 0.6);
+}
+
+.soLeitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .balao {
+    animation: none;
+  }
+}

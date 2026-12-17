@@ -1,0 +1,51 @@
+.fim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 7%;
+  text-align: center;
+  color: #e8eeff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.5s;
+}
+
+.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.fim h1 {
+  margin: 0 0 6px;
+  font: 700 clamp(26px, 4vw, 46px) / 1.1 var(--fonte-menu);
+  text-shadow: 0 2px 12px #000;
+}
+
+.fim p {
+  margin: 0 0 16px;
+  font-size: 17px;
+  color: #b9c6ea;
+}
+
+.botao {
+  padding: 10px 26px;
+  font: 700 16px var(--fonte-ui);
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(#5a6fa8, #2b3a6b 50%, #1f2b52 51%, #34477e);
+  border: 1px solid #9fb4e8;
+  border-radius: 4px;
+}
+
+.botao:hover,
+.botao:focus-visible {
+  outline: 3px dotted #fff;
+  outline-offset: 2px;
+  background: linear-gradient(#7a8fcc, #3b4e8c 50%, #2a3a70 51%, #4a5fa0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fim {
+    transition: none;
+  }
+}

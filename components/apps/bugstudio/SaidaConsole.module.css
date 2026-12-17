@@ -1,0 +1,46 @@
+/* Console azul-marinho, bem vivo, no estilo "prompt" de IDE antiga */
+.console {
+  height: 100%;
+  overflow-y: auto;
+  padding: 6px 10px;
+  font: 13px/1.45 var(--fonte-codigo);
+  color: #d8ebff;
+  background: linear-gradient(to bottom, #0f2f66, #0a2150);
+  user-select: text;
+}
+
+.linha {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.vazio {
+  margin: 0;
+  color: #7fa6d8;
+}
+
+.sistema {
+  color: #9fd8ff;
+}
+
+.ok {
+  color: #7dff6a;
+  font-weight: 700;
+}
+
+.erro {
+  color: #ff8a7a;
+  font-weight: 700;
+}
+
+.aviso {
+  color: #ffd814;
+}
+
+.log {
+  color: #fff;
+}
+
+.alert {
+  color: #ffb454;
+}

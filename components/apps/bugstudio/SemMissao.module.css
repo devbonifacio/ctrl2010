@@ -1,0 +1,50 @@
+.tela {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 100%;
+  padding: 24px;
+  font-family: var(--fonte-menu); /* Comic Sans em tudo, igual ao título e aos botões */
+  color: #1b1b1b;
+  text-align: center;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 27px, rgba(30, 143, 255, 0.13) 27px 28px),
+    #fffbe6;
+}
+
+.tela p {
+  max-width: 420px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.titulo {
+  margin: 0;
+  font: 800 22px var(--fonte-menu);
+  color: #12306b;
+}
+
+.botao {
+  padding: 6px 18px;
+  font: 800 14px var(--fonte-menu);
+  color: #12306b;
+  cursor: pointer;
+  background: linear-gradient(#fff3b0, #ffd814);
+  border: 3px solid #12306b;
+  border-radius: 10px;
+  box-shadow: 2px 2px 0 #12306b;
+}
+
+.botao:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.botao:focus-visible {
+  outline: 3px solid #1e8fff;
+  outline-offset: 2px;
+}

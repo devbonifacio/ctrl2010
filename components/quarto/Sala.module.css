@@ -1,0 +1,30 @@
+/* Vapor da caneca: sobe, esmaece e recomeça */
+.vapor {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 5;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: sobe 3.2s ease-in infinite;
+}
+
+@keyframes sobe {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  30% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-60px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vapor {
+    animation: none;
+    opacity: 0.2;
+  }
+}

@@ -1,0 +1,140 @@
+.tela {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  outline: none;
+  /* cria um "contexto de empilhamento" fixo: assim o vídeo (z-index -1) fica ATRÁS do menu,
+     mas ainda na frente do gradiente de reserva desta tela */
+  isolation: isolate;
+  /* Mesmo papel de parede do desktop (muda com o tema), com vinheta nas bordas */
+  background:
+    radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.55) 100%),
+    radial-gradient(ellipse at 70% 15%, var(--papel-luz) 0%, transparent 45%),
+    linear-gradient(160deg, var(--papel-topo) 0%, var(--papel-meio) 50%, var(--papel-base) 100%);
+  animation: aparecer 0.5s ease-out;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.logo {
+  position: absolute;
+  left: 5vw;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(500px, 40vw);
+  height: auto;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
+}
+
+/* Lista à direita, textos alinhados à direita (como no print de referência) */
+.lista {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 52%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.item {
+  width: 100%;
+  padding: 6px 6vw 6px 0;
+  text-align: right;
+  font: 700 clamp(22px, 3vw, 34px) var(--fonte-menu);
+  color: #fff;
+  background: transparent;
+  border: 1px solid transparent;
+  border-width: 1px 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+}
+
+/* A faixa de destaque: vai surgindo da esquerda, com linhas finas em cima e embaixo */
+.ativo {
+  background: linear-gradient(to right, rgba(140, 210, 255, 0) 0%, rgba(140, 210, 255, 0.18) 35%, rgba(120, 205, 255, 0.45) 100%);
+  border-color: rgba(200, 235, 255, 0.8);
+  box-shadow: 0 0 18px rgba(120, 205, 255, 0.35); /* leve brilho azul em volta, estilo vidro */
+}
+
+.item:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.rodape {
+  position: absolute;
+  left: 20px;
+  bottom: 16px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Camada preta que escurece ao sair */
+.apagar {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.4s ease-in;
+}
+
+.apagando {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Conteúdo dos diálogos */
+.confirmar {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.botoes {
+  display: flex;
+  gap: 8px;
+}
+
+.botao {
+  padding: 4px 14px;
+  font: 13px var(--fonte-ui);
+  color: #1b1b1b;
+  background: linear-gradient(to bottom, #f6f6f6 0%, #e3e3e3 48%, #d2d2d2 52%, #dcdcdc 100%);
+  border: 1px solid #707070;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.botao:hover {
+  border-color: var(--azul-ide);
+  box-shadow: inset 0 0 0 1px rgba(60, 127, 177, 0.6);
+}
+
+.texto {
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.texto dt {
+  font-weight: 700;
+  color: var(--azul-ide);
+}
+
+.texto dd {
+  margin: 0;
+}

@@ -1,0 +1,51 @@
+{
+  "tamanhoFrame": 128,
+  "fps": 12,
+  "animacoes": {
+    "parado": {
+      "arquivo": "bugue-parado.png",
+      "frames": 16,
+      "loop": true
+    },
+    "falar": {
+      "arquivo": "bugue-falar.png",
+      "frames": 12,
+      "loop": true
+    },
+    "acenar": {
+      "arquivo": "bugue-acenar.png",
+      "frames": 16,
+      "loop": false
+    },
+    "dica": {
+      "arquivo": "bugue-dica.png",
+      "frames": 16,
+      "loop": false
+    },
+    "apontar": {
+      "arquivo": "bugue-apontar.png",
+      "frames": 12,
+      "loop": true
+    },
+    "pensar": {
+      "arquivo": "bugue-pensar.png",
+      "frames": 16,
+      "loop": true
+    },
+    "comemorar": {
+      "arquivo": "bugue-comemorar.png",
+      "frames": 16,
+      "loop": false
+    },
+    "tonto": {
+      "arquivo": "bugue-tonto.png",
+      "frames": 16,
+      "loop": true
+    },
+    "dormir": {
+      "arquivo": "bugue-dormir.png",
+      "frames": 16,
+      "loop": true
+    }
+  }
+}

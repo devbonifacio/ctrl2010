@@ -1,0 +1,32 @@
+.desktop {
+  position: fixed;
+  inset: 0;
+  /* Papel de parede: luz azul no alto, afundando num azul-marinho */
+  background:
+    radial-gradient(ellipse at 70% 15%, var(--papel-luz) 0%, transparent 45%),
+    radial-gradient(ellipse at 20% 90%, var(--papel-sombra) 0%, transparent 60%),
+    linear-gradient(160deg, var(--papel-topo) 0%, var(--papel-meio) 50%, var(--papel-base) 100%);
+  animation: aparecer 0.6s ease-out;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Coluna de ícones; flex-wrap faz uma segunda coluna nascer se a tela for baixa */
+.icones {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  bottom: 48px; /* deixa espaço pra taskbar */
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px;
+}

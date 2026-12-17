@@ -1,0 +1,14 @@
+.relogio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 76px;
+  height: 100%;
+  padding: 0 10px;
+  color: var(--texto-claro);
+  font-size: 12px;
+  line-height: 1.25;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+}

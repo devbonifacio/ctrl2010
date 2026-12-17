@@ -1,0 +1,21 @@
+.codigo {
+  margin: 0;
+  padding: 10px 12px;
+  overflow: auto;
+  font: 13px/1.5 var(--fonte-codigo);
+  color: #eaf3ff;
+  background: linear-gradient(160deg, #1456c8, #0a2f85); /* azul vivo, bem longe do preto */
+  border: 3px solid var(--contorno);
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--contorno);
+  white-space: pre-wrap;
+}
+
+.tag {
+  color: #ffe14a; /* amarelo vivo */
+  font-weight: 700;
+}
+
+.texto {
+  color: #7dff6a; /* verde vivo */
+}

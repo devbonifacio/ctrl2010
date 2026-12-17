@@ -1,0 +1,128 @@
+.escola {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  height: 100%;
+  font-size: 13px;
+  /* Paleta viva da Escola (as outras partes da Escola herdam estas variáveis) */
+  --v-azul: #1e8fff;
+  --v-azul-esc: #0a58d6;
+  --v-amarelo: #ffd814;
+  --v-laranja: #ff8a1f;
+  --v-vermelho: #ff4d3d;
+  --v-verde: #2fcf4a;
+  --contorno: #12306b; /* contorno cartoon de tudo */
+  /* Folha de caderno: creme com linhas azuis bem clarinhas */
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 27px, rgba(30, 143, 255, 0.13) 27px 28px),
+    #fffbe6;
+  color: #1b1b1b; /* a Escola tem cores próprias, então não depende do tema escuro */
+}
+
+/* Barra lateral: azul Aero vivo */
+.lista {
+  overflow-y: auto;
+  padding: 12px 10px;
+  color: #fff;
+  background: linear-gradient(to bottom, #3db0ff, var(--v-azul) 45%, var(--v-azul-esc));
+  border-right: 3px solid var(--contorno);
+}
+
+.lista ul {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.modulo {
+  margin: 0;
+  font-size: 14px;
+  font: 800 15px var(--fonte-menu);
+  text-shadow: 2px 2px 0 var(--contorno);
+}
+
+.aluno {
+  margin: 8px 0 0;
+  padding: 3px 10px 3px 4px;
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #3b3000;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--v-amarelo);
+  border: 2px solid var(--contorno);
+  border-radius: 14px;
+  box-shadow: 2px 2px 0 var(--contorno);
+  transform: rotate(-2deg);
+}
+
+.contagem {
+  margin: 4px 0 6px;
+  font-size: 12px;
+  color: #d8ebff;
+}
+
+/* Barra de progresso verde, daquelas de instalação do Windows */
+.barra {
+  height: 10px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.35);
+  border: 2px solid var(--contorno);
+  border-radius: 8px;
+}
+
+.barraCheia {
+  height: 100%;
+  background: linear-gradient(to bottom, var(--verde-bugue-claro), var(--verde-bugue));
+  transition: width 0.5s ease;
+}
+
+.item {
+  width: 100%;
+  display: flex;
+  gap: 6px;
+  padding: 7px 8px;
+  text-align: left;
+  font: 12px/1.3 var(--fonte-ui);
+  color: #fff;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid var(--contorno);
+  border-radius: 10px;
+  box-shadow: 2px 2px 0 var(--contorno);
+  cursor: pointer;
+  transition: transform 0.12s;
+}
+
+.item:hover {
+  background: rgba(255, 255, 255, 0.32);
+  transform: translateX(3px) rotate(-1deg); /* balançadinha ao passar o mouse */
+}
+
+/* Lição aberta: vira um "papelzinho" amarelo na lateral */
+.ativo {
+  color: #3b3000;
+  font-weight: 700;
+  background: linear-gradient(to bottom, #fff27a, var(--v-amarelo));
+  box-shadow: 3px 3px 0 var(--contorno);
+  transform: translateX(5px);
+}
+
+.ativo:hover {
+  background: linear-gradient(to bottom, #fff7a8, #ffe44d);
+  transform: translateX(5px);
+}
+
+.marca {
+  flex: none;
+  display: inline-flex;
+}
+
+.conteudo {
+  overflow-y: auto;
+  padding: 16px 20px 22px;
+}

@@ -1,0 +1,105 @@
+/* ===== Tema claro nostálgico (cores da seção 16 do GDD) ===== */
+:root {
+  /* Azul Aero */
+  --azul-aero: #1a5fae;
+  --azul-aero-claro: #2b7fd4;
+  --azul-aero-escuro: #0d3d78;
+  /* Detalhe azul das IDEs de 2010 */
+  --azul-ide: #3c7fb1;
+
+  /* Cinza de janela e branco sujo */
+  --cinza-janela: #d4d0c8;
+  --branco-sujo: #f5f5f0;
+
+  /* Bugue */
+  --verde-bugue: #2f9e2f;
+  --verde-bugue-claro: #9df07a;
+
+  /* Amarelo da antena e do tooltip */
+  --amarelo-antena: #ffd23f;
+  --amarelo-tooltip: #ffffe1;
+
+  /* Texto */
+  --texto: #1b1b1b;
+  --texto-claro: #ffffff;
+
+  /* Fontes: interface e código */
+  --fonte-ui: "Segoe UI", Tahoma, Verdana, sans-serif;
+  --fonte-codigo: Consolas, "Courier New", monospace;
+  /* Fonte do menu inicial: as nostálgicas. São fontes do sistema (não vêm no site),
+     então quem não tiver Comic Sans cai na Papyrus, e depois em qualquer "cursive". */
+  --fonte-menu: "Comic Sans MS", "Comic Sans", Papyrus, cursive;
+
+  /* Papel de parede */
+  --papel-luz: rgba(157, 214, 255, 0.55);
+  --papel-sombra: rgba(13, 61, 120, 0.8);
+  --papel-topo: var(--azul-aero-claro);
+  --papel-meio: var(--azul-aero);
+  --papel-base: var(--azul-aero-escuro);
+
+  /* Área de conteúdo das janelas */
+  --conteudo-fundo: var(--branco-sujo);
+  --conteudo-texto: #1b1b1b;
+  --conteudo-suave: #555;
+  --conteudo-borda: rgba(13, 61, 120, 0.6);
+
+  /* Vidro da moldura da janela ativa */
+  --vidro-topo: rgba(110, 170, 235, 0.92);
+  --vidro-base: rgba(35, 100, 180, 0.92);
+}
+
+/* ===== Tema escuro nostálgico: só redefine as variáveis, o resto muda sozinho ===== */
+:root[data-tema="escuro"] {
+  --papel-luz: rgba(80, 120, 170, 0.35);
+  --papel-sombra: rgba(0, 0, 0, 0.7);
+  --papel-topo: #1c3a5e;
+  --papel-meio: #10263f;
+  --papel-base: #070f1a;
+
+  --conteudo-fundo: #1e1e1e;
+  --conteudo-texto: #e4e4e4;
+  --conteudo-suave: #9aa0a6;
+  --conteudo-borda: rgba(0, 0, 0, 0.8);
+
+  --vidro-topo: rgba(70, 100, 140, 0.92);
+  --vidro-base: rgba(25, 45, 75, 0.92);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden; /* o desktop ocupa a tela toda, sem rolagem */
+}
+
+body {
+  font-family: var(--fonte-ui);
+  font-size: 13px;
+  color: var(--texto);
+  background: #000;
+  user-select: none; /* ninguém seleciona texto de desktop */
+}
+
+/* ===== Acessibilidade ===== */
+/* Rede de segurança: todo elemento clicável mostra onde o teclado está (cada componente pode ter o seu, mais bonito) */
+:focus-visible {
+  outline: 3px solid var(--amarelo-antena);
+  outline-offset: 2px;
+}
+
+/* Quem pediu "menos movimento" no sistema: animações e transições viram instantâneas */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

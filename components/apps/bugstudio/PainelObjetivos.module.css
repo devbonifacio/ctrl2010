@@ -1,0 +1,79 @@
+.painel {
+  height: 100%;
+  overflow-y: auto;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Cabeçalho de painel: faixa colorida com contorno, bem "jogo" */
+.cabecalho {
+  margin: 0;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 13px var(--fonte-menu);
+  color: #fff;
+  background: linear-gradient(to bottom, #3db0ff, #0a58d6);
+  border-top: 2px solid #12306b;
+  border-bottom: 2px solid #12306b;
+  text-shadow: 1px 1px 0 #12306b;
+}
+
+.amarelo {
+  margin-top: 10px;
+  color: #3b3000;
+  background: linear-gradient(to bottom, #fff27a, #ffd814);
+  text-shadow: none;
+}
+
+.arquivo {
+  margin: 0;
+  padding: 5px 10px;
+  font: 13px var(--fonte-codigo);
+  background: rgba(255, 216, 20, 0.25); /* "selecionado", igual explorador de arquivos */
+}
+
+.missao,
+.briefing {
+  margin: 6px 8px 0;
+}
+
+.briefing {
+  padding: 6px 8px;
+  color: #3b3000;
+  background: #fff3b0;
+  border: 2px solid #12306b;
+  border-radius: 6px;
+  box-shadow: 2px 2px 0 #12306b;
+  transform: rotate(-0.6deg);
+}
+
+.lista {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.lista li {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.lista svg {
+  margin-top: 1px;
+}
+
+.feito {
+  color: #087a1e;
+  font-weight: 700;
+}
+
+.contagem {
+  margin: 8px;
+  color: var(--conteudo-suave);
+}

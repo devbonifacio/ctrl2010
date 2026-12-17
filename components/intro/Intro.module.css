@@ -1,0 +1,118 @@
+/* Telas pretas do começo do jogo (nome do personagem e data) */
+.tela {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #000;
+  color: #fff;
+  font-family: var(--fonte-menu); /* Comic Sans MS, igual ao menu */
+  outline: none;
+  cursor: default;
+}
+
+.form {
+  width: min(520px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  animation: entrar 0.8s ease both;
+}
+
+.titulo {
+  margin: 0;
+  font-size: clamp(30px, 5vw, 46px);
+  text-shadow: 0 0 18px rgba(120, 205, 255, 0.5);
+}
+
+.texto {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #cfe6ff;
+}
+
+.campo {
+  width: 100%;
+  padding: 10px 14px;
+  font: 700 26px var(--fonte-menu);
+  text-align: center;
+  color: #fff;
+  background: #000;
+  border: 2px solid #7fcdff;
+  border-radius: 8px;
+  box-shadow: 0 0 16px rgba(120, 205, 255, 0.3);
+}
+
+.campo:focus {
+  outline: none;
+  border-color: #fff;
+  box-shadow: 0 0 22px rgba(160, 220, 255, 0.6);
+}
+
+.erro {
+  min-height: 20px; /* reserva o espaço pro layout não pular quando o erro aparece */
+  margin: 0;
+  color: #ff8a7a;
+  font-size: 15px;
+}
+
+.botao {
+  padding: 8px 34px;
+  font: 700 22px var(--fonte-menu);
+  color: #fff;
+  background: linear-gradient(to right, rgba(140, 210, 255, 0.15), rgba(120, 205, 255, 0.45));
+  border: 1px solid rgba(200, 235, 255, 0.8);
+  border-radius: 6px;
+  box-shadow: 0 0 18px rgba(120, 205, 255, 0.35);
+  cursor: pointer;
+}
+
+.botao:hover {
+  background: linear-gradient(to right, rgba(140, 210, 255, 0.3), rgba(120, 205, 255, 0.7));
+}
+
+.dica {
+  margin: 0;
+  font-size: 13px;
+  color: #7f93a8;
+}
+
+/* Data: aparece devagar, segura e some (total 7s). No fim, onAnimationEnd leva pro desktop. */
+.data {
+  text-align: center;
+  font-weight: 700;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.35);
+  animation: dataAparece 7s ease-in-out both;
+}
+
+.data p {
+  margin: 0;
+}
+
+/* Dia da semana: em cima, menor e azulado */
+.semana {
+  font-size: clamp(24px, 3.5vw, 40px);
+  color: #9fd8ff;
+}
+
+/* Dia, mês e ano: embaixo, bem maior */
+.dia {
+  margin-top: 6px !important;
+  font-size: clamp(36px, 6.5vw, 76px);
+}
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes dataAparece {
+  0% { opacity: 0; }
+  22% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}

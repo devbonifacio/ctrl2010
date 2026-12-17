@@ -1,0 +1,221 @@
+/* Janela Correio: mesmo estilo cartoon da Escola e do Personagem */
+.app {
+  --v-azul: #1e8fff;
+  --v-amarelo: #ffd814;
+  --v-verde: #2fcf4a;
+  --contorno: #12306b;
+
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 10px;
+  height: 100%;
+  padding: 10px;
+  color: #1b1b1b;
+  font-size: 13px;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 27px, rgba(30, 143, 255, 0.13) 27px 28px),
+    #fffbe6;
+}
+
+/* ===== Caixa de entrada ===== */
+.caixa {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 3px solid var(--contorno);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 var(--contorno);
+}
+
+.pasta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 7px 10px;
+  font: 800 14px var(--fonte-menu);
+  color: #fff;
+  background: linear-gradient(#3a9bff, var(--v-azul));
+  border-bottom: 3px solid var(--contorno);
+}
+
+.contador {
+  padding: 0 7px;
+  font-size: 12px;
+  color: #fff;
+  background: #ff4d3d;
+  border: 2px solid var(--contorno);
+  border-radius: 10px;
+}
+
+.lista {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #c9d8ee;
+}
+
+.item:hover {
+  background: #eaf4ff;
+}
+
+.item:focus-visible {
+  outline: 3px solid var(--v-amarelo);
+  outline-offset: -3px;
+}
+
+.itemAtivo,
+.itemAtivo:hover {
+  background: #fff3b0;
+}
+
+.bolinha {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.naoLido .bolinha {
+  background: var(--v-azul);
+  border: 2px solid var(--contorno);
+}
+
+.itemTexto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.de {
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.assunto {
+  overflow: hidden;
+  font-size: 12px;
+  color: #4a5568;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* não lido = tudo em negrito */
+.naoLido .de,
+.naoLido .assunto {
+  font-weight: 800;
+  color: var(--contorno);
+}
+
+/* ===== Leitura ===== */
+.painel {
+  min-height: 0;
+  overflow: auto;
+}
+
+.leitura {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: #fff;
+  border: 3px solid var(--contorno);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 var(--contorno);
+}
+
+.cabecalho {
+  padding: 10px 14px;
+  background: linear-gradient(#bfe6ff, #9ed3ff);
+  border-bottom: 3px solid var(--contorno);
+  border-radius: 9px 9px 0 0;
+}
+
+.cabecalho p {
+  margin: 0 0 2px;
+}
+
+.titulo {
+  margin: 6px 0 0;
+  font: 800 18px var(--fonte-menu);
+  color: var(--contorno);
+}
+
+.corpo {
+  flex: 1;
+  padding: 12px 14px;
+  line-height: 1.5;
+}
+
+.corpo p {
+  margin: 0 0 10px;
+  white-space: pre-line; /* respeita as quebras de linha das listinhas do e-mail */
+}
+
+.rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #fff3b0;
+  border-top: 3px solid var(--contorno);
+  border-radius: 0 0 9px 9px;
+}
+
+.aceitar {
+  padding: 6px 16px;
+  font: 800 14px var(--fonte-menu);
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(#5be26f, var(--v-verde));
+  border: 3px solid var(--contorno);
+  border-radius: 10px;
+  box-shadow: 2px 2px 0 var(--contorno);
+}
+
+.aceitar:hover {
+  filter: brightness(1.08);
+}
+
+.aceitar:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.aceitar:focus-visible {
+  outline: 3px solid var(--v-azul);
+  outline-offset: 2px;
+}
+
+.recompensa {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.vazio {
+  padding: 20px;
+  font-weight: 700;
+  text-align: center;
+}

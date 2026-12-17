@@ -1,0 +1,333 @@
+/* Explorador: o navegador fake. Moldura cartoon + páginas com cara de internet de 2010 */
+.navegador {
+  --v-azul: #1e8fff;
+  --v-amarelo: #ffd814;
+  --v-verde: #2fcf4a;
+  --contorno: #12306b;
+
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: #1b1b1b;
+  font-size: 13px;
+  background: #e8f1ff;
+}
+
+/* ===== Barra de cima ===== */
+.barra {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 8px;
+  background: linear-gradient(#bfe6ff, #9ed3ff);
+  border-bottom: 3px solid var(--contorno);
+}
+
+.botaoNav {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  cursor: pointer;
+  background: #fff;
+  border: 3px solid var(--contorno);
+  border-radius: 50%;
+  box-shadow: 2px 2px 0 var(--contorno);
+}
+
+.botaoNav:hover:not(:disabled) {
+  background: #fff3b0;
+}
+
+.botaoNav:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.botaoNav:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  box-shadow: none;
+}
+
+.botaoNav:focus-visible,
+.botaoBusca:focus-visible,
+.botaoIr:focus-visible {
+  outline: 3px solid var(--v-amarelo);
+  outline-offset: 2px;
+}
+
+.formEndereco {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  gap: 6px;
+  padding: 3px 4px 3px 10px;
+  background: #fff;
+  border: 3px solid var(--contorno);
+  border-radius: 18px;
+}
+
+.protocolo {
+  flex: none;
+  font: 700 12px var(--fonte-menu);
+  color: #7a8aa8;
+}
+
+.campoEndereco {
+  flex: 1;
+  min-width: 0;
+  padding: 3px 0;
+  font: 600 13px Verdana, sans-serif;
+  color: var(--contorno);
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+
+.botaoIr {
+  flex: none;
+  padding: 3px 12px;
+  font: 800 12px var(--fonte-menu);
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(#5be26f, var(--v-verde));
+  border: 2px solid var(--contorno);
+  border-radius: 12px;
+}
+
+/* ===== Área da página ===== */
+.pagina {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: #fff;
+  /* a barra de rolagem fica na cor do tema da janela */
+}
+
+/* ===== Buscaí: página inicial ===== */
+.buscaiInicio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 36px 16px 20px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 216, 20, 0.25), transparent 35%),
+    radial-gradient(circle at 85% 70%, rgba(30, 143, 255, 0.2), transparent 40%),
+    #fff;
+  min-height: 100%;
+}
+
+.logo {
+  display: flex;
+  margin: 0;
+  font: 900 64px var(--fonte-menu);
+  letter-spacing: 1px;
+  /* contorno azul-marinho grosso em volta das letras coloridas */
+  -webkit-text-stroke: 0;
+  text-shadow:
+    -2px -2px 0 var(--contorno), 2px -2px 0 var(--contorno), -2px 2px 0 var(--contorno), 2px 2px 0 var(--contorno),
+    0 3px 0 var(--contorno), 3px 4px 0 var(--contorno);
+}
+
+.logo span {
+  display: inline-block;
+}
+
+.logoPequeno {
+  flex: none;
+  font-size: 30px;
+  text-shadow:
+    -1.5px -1.5px 0 var(--contorno), 1.5px -1.5px 0 var(--contorno), -1.5px 1.5px 0 var(--contorno), 1.5px 1.5px 0 var(--contorno),
+    2px 3px 0 var(--contorno);
+}
+
+.slogan {
+  margin: 0 0 8px;
+  font: 700 14px var(--fonte-menu);
+  color: var(--contorno);
+}
+
+.rodapeBuscai {
+  margin: 28px 0 0;
+  font-size: 11px;
+  color: #6b7a99;
+}
+
+/* ===== Caixa de busca ===== */
+.caixaBusca {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 460px;
+}
+
+.caixaGrande {
+  align-items: center;
+}
+
+.campoBusca {
+  width: 100%;
+  padding: 8px 12px;
+  font: 600 15px Verdana, sans-serif;
+  color: #1b1b1b;
+  background: #fff;
+  border: 3px solid var(--contorno);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--contorno);
+}
+
+.campoBusca:focus {
+  outline: 3px solid var(--v-amarelo);
+  outline-offset: 1px;
+}
+
+.caixaGrande .campoBusca {
+  padding: 11px 14px;
+  font-size: 16px;
+}
+
+.botoesBusca {
+  display: flex;
+  gap: 10px;
+}
+
+.botaoBusca {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font: 800 13px var(--fonte-menu);
+  color: var(--contorno);
+  cursor: pointer;
+  background: linear-gradient(#fffbe0, var(--v-amarelo));
+  border: 3px solid var(--contorno);
+  border-radius: 10px;
+  box-shadow: 2px 2px 0 var(--contorno);
+}
+
+.botaoBusca:hover {
+  filter: brightness(1.07);
+}
+
+.botaoBusca:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+/* ===== Buscaí: resultados ===== */
+.resultados {
+  padding: 12px 16px 24px;
+  font-family: Verdana, Arial, sans-serif;
+}
+
+.topoResultados {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--contorno);
+}
+
+/* na página de resultados a caixa fica com os botões do lado do campo */
+.topoResultados .caixaBusca {
+  flex-direction: row;
+  align-items: center;
+  max-width: none;
+}
+
+.topoResultados .campoBusca {
+  flex: 1;
+  min-width: 0;
+}
+
+.estatistica {
+  margin: 10px 0 14px;
+  font-size: 12px;
+  color: #6b7a99;
+}
+
+.listaResultados {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resultado {
+  max-width: 620px;
+}
+
+.tituloResultado {
+  font: 700 16px Verdana, Arial, sans-serif;
+  color: #1a0dab;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.tituloResultado:visited {
+  color: #681da8;
+}
+
+.tituloResultado:focus-visible {
+  outline: 3px solid var(--v-amarelo);
+}
+
+.urlResultado {
+  display: block;
+  margin-top: 1px;
+  font-size: 12px;
+  color: #0b7a2b;
+}
+
+.resumoResultado {
+  margin: 3px 0 0;
+  line-height: 1.45;
+  color: #3a3a3a;
+}
+
+.semResultado {
+  max-width: 560px;
+  margin-top: 20px;
+  line-height: 1.6;
+}
+
+.semResultadoTitulo {
+  font: 800 16px var(--fonte-menu);
+  color: var(--contorno);
+}
+
+/* ===== Páginas de erro ===== */
+.erro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 40px 24px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.erro p {
+  margin: 0;
+  max-width: 440px;
+}
+
+.erroTitulo {
+  margin: 8px 0 0;
+  font: 800 22px var(--fonte-menu);
+  color: var(--contorno);
+}
+
+.erro .botaoBusca {
+  margin-top: 12px;
+}

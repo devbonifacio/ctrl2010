@@ -1,0 +1,104 @@
+/* Cartão do exercício: bem "jogo", com contorno grosso e sombra dura */
+.exercicio {
+  overflow: hidden;
+  background: #fff;
+  color: #1b1b1b;
+  border: 3px solid var(--contorno);
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 var(--contorno);
+}
+
+.exercicio h3 {
+  margin: 0;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 800 18px var(--fonte-menu);
+  color: #fff;
+  background: repeating-linear-gradient(135deg, #3db0ff 0 14px, #2a9fff 14px 28px); /* listradinho */
+  border-bottom: 3px solid var(--contorno);
+  text-shadow: 2px 2px 0 var(--contorno);
+}
+
+.exercicio > p {
+  margin: 0;
+  padding: 12px 14px 6px;
+}
+
+/* Selo que "pula" quando a lição é concluída */
+.ok {
+  margin-left: auto;
+  padding: 2px 12px;
+  font-size: 14px;
+  color: #fff;
+  background: var(--v-verde);
+  border: 3px solid var(--contorno);
+  border-radius: 14px;
+  box-shadow: 2px 2px 0 var(--contorno);
+  text-shadow: 1px 1px 0 var(--contorno);
+  animation: pula 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+.area {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  height: 190px;
+  padding: 6px 14px 10px;
+}
+
+.editor {
+  resize: none;
+  padding: 10px;
+  font: 13px/1.5 var(--fonte-codigo);
+  color: #12263f;
+  background: #f4f9ff;
+  border: 3px solid var(--contorno);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 var(--contorno);
+  user-select: text; /* o body bloqueia seleção; aqui o jogador precisa selecionar o que digitou */
+}
+
+.editor:focus {
+  outline: none;
+  background: #fff;
+  box-shadow: 3px 3px 0 var(--v-laranja);
+  border-color: var(--v-laranja);
+}
+
+.preview {
+  min-height: 0;
+  border: 3px solid var(--contorno);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 var(--contorno);
+  overflow: hidden;
+}
+
+.checagens {
+  list-style: none;
+  margin: 0;
+  padding: 10px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #444;
+  background: #fff3b0;
+  border-top: 3px dashed var(--v-laranja);
+}
+
+.checagens li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.passou {
+  color: #087a1e;
+  font-weight: 700;
+}
+
+@keyframes pula {
+  from { opacity: 0; transform: scale(0.6) rotate(-6deg); }
+  to { opacity: 1; transform: none; }
+}

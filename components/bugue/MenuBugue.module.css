@@ -1,0 +1,40 @@
+.menu {
+  position: absolute;
+  z-index: 85000;
+  min-width: 170px;
+  margin: 0;
+  padding: 2px;
+  list-style: none;
+  font: 13px var(--fonte-ui);
+  color: #000;
+  background: #f1f1f1;
+  border: 1px solid #979797;
+  border-radius: 3px;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+.menu button {
+  display: block;
+  width: 100%;
+  padding: 4px 22px 4px 26px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 2px;
+}
+
+.menu button:hover,
+.menu button:focus-visible {
+  outline: none;
+  background: linear-gradient(#eaf6fd, #bee6fd);
+  border-color: #7da2ce;
+}
+
+.separador {
+  height: 1px;
+  margin: 3px 2px;
+  background: #d3d3d3;
+}

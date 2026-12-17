@@ -1,0 +1,95 @@
+/* Abas e grade de blocos da janela Personagem */
+.abas {
+  display: flex;
+  gap: 4px;
+}
+
+.aba {
+  padding: 6px 16px;
+  font: 800 14px var(--fonte-menu);
+  color: #fff;
+  cursor: pointer;
+  background: var(--v-azul-esc);
+  border: 3px solid var(--contorno);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+}
+
+.aba:hover {
+  background: var(--v-azul);
+}
+
+.aba[aria-selected="true"] {
+  color: var(--contorno);
+  background: var(--v-amarelo);
+}
+
+.aba:focus-visible,
+.bloco:focus-visible {
+  outline: 3px dotted var(--contorno);
+  outline-offset: 2px;
+}
+
+.grade {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-content: start;
+  overflow: auto;
+  padding: 10px;
+  background: #fff;
+  border: 3px solid var(--contorno);
+  border-radius: 0 10px 10px 10px;
+  box-shadow: 3px 3px 0 var(--contorno);
+}
+
+.bloco {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 4px 6px;
+  font: 700 12px var(--fonte-menu);
+  color: var(--contorno);
+  cursor: pointer;
+  background: linear-gradient(#fff, #e3f1ff);
+  border: 2px solid var(--contorno);
+  border-radius: 10px;
+}
+
+.bloco:hover {
+  background: linear-gradient(#fffbe0, #ffe97a);
+  transform: translateY(-1px);
+}
+
+/* a opção escolhida fica azul, com sombra dura */
+.bloco[aria-pressed="true"] {
+  background: linear-gradient(#bfe6ff, #5cb4ff);
+  box-shadow: 2px 2px 0 var(--contorno);
+}
+
+/* Tamanhos das miniaturas (o SVG preenche o quadro e o viewBox escolhe o recorte) */
+.miniCorpo {
+  width: 70px;
+  height: 100px;
+}
+
+.miniCabeca {
+  width: 80px;
+  height: 56px;
+}
+
+.amostra {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border: 3px solid var(--contorno);
+  border-radius: 50%;
+}
+
+.rotulo {
+  text-align: center;
+  line-height: 1.1;
+}

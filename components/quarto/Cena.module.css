@@ -1,0 +1,97 @@
+/* O palco cobre a janela toda. Fica por cima do desktop quando é cena. */
+.palco {
+  position: fixed;
+  inset: 0;
+}
+
+/* Fora do desktop (cena): fundo escuro pras faixas laterais quando a janela não é 16:9 */
+.noite {
+  background: #05080f;
+  overflow: hidden;
+}
+
+.tela {
+  transition: border-radius 2.2s;
+}
+
+/* O "vidro" do CRT: linhas de varredura + bordas mais escuras (efeito de monitor de tubo) */
+.vidro {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 2.2s;
+  background:
+    repeating-linear-gradient(transparent 0 2px, rgba(0, 0, 0, 0.12) 2px 4px),
+    radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.45));
+}
+
+/* Camada que recebe a animação de ligar/desligar do monitor */
+.crt {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+}
+
+/* Desligando: a imagem vira uma linha horizontal, depois um ponto, depois some */
+.desligando {
+  animation: crtOff 0.7s ease-in forwards;
+}
+
+.desligado {
+  transform: scale(0, 0);
+  filter: brightness(0);
+}
+
+/* Ligando: faz o caminho inverso (ponto -> linha -> imagem cheia) */
+.ligando {
+  animation: crtOn 0.6s ease-out;
+}
+
+@keyframes crtOff {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  45% {
+    transform: scale(1, 0.006);
+    filter: brightness(4);
+  }
+  75% {
+    transform: scale(0.02, 0.006);
+    filter: brightness(6);
+  }
+  100% {
+    transform: scale(0, 0);
+    filter: brightness(0);
+  }
+}
+
+@keyframes crtOn {
+  0% {
+    transform: scale(0.02, 0.006);
+    filter: brightness(5);
+  }
+  50% {
+    transform: scale(1, 0.006);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+/* prefers-reduced-motion: sem câmera nem CRT, só a troca direta */
+@media (prefers-reduced-motion: reduce) {
+  .camera,
+  .tela,
+  .vidro {
+    transition: none !important;
+  }
+  .desligando,
+  .ligando {
+    animation: none;
+  }
+  .desligando {
+    transform: scale(0, 0);
+  }
+}

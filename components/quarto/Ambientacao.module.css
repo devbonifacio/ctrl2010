@@ -1,0 +1,99 @@
+.luz,
+.escuro,
+.lua,
+.zzz,
+.dica {
+  position: absolute;
+  pointer-events: none;
+}
+
+.luz,
+.escuro,
+.lua {
+  inset: 0;
+}
+
+/* brilho quente saindo do abajur (centro em 1330,380 do palco) */
+.luz {
+  background: radial-gradient(circle at 1330px 380px, rgba(255, 214, 130, 0.5), rgba(255, 200, 110, 0.12) 380px, transparent 700px);
+  mix-blend-mode: screen;
+  transition: opacity 0.25s;
+}
+
+.escuro {
+  background: #030616;
+  transition: opacity 1.2s;
+}
+
+/* luz da lua entrando pela janela */
+.lua {
+  transition: opacity 1.6s;
+  background:
+    radial-gradient(ellipse 340px 300px at 275px 230px, rgba(150, 180, 255, 0.35), transparent 70%),
+    linear-gradient(105deg, transparent 22%, rgba(140, 170, 255, 0.1) 30%, transparent 48%);
+}
+
+.zzz {
+  left: 840px;
+  top: 20px;
+  font: 700 40px Tahoma, sans-serif;
+  color: #cfe3ff;
+  transition: opacity 1s;
+}
+
+.zzz span {
+  display: inline-block;
+  animation: z 2.4s ease-in-out infinite;
+}
+
+.zzz span:nth-child(2) {
+  font-size: 30px;
+  animation-delay: 0.4s;
+}
+
+.zzz span:nth-child(3) {
+  font-size: 22px;
+  animation-delay: 0.8s;
+}
+
+@keyframes z {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.dica {
+  left: 1420px;
+  top: 410px;
+  width: 170px;
+  font: 700 24px Tahoma, sans-serif;
+  color: #fff;
+  text-shadow: 0 2px 6px #000;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.dicaOn {
+  opacity: 1;
+  animation: pisca 1.2s ease-in-out infinite;
+}
+
+@keyframes pisca {
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zzz span,
+  .dicaOn {
+    animation: none;
+  }
+  .luz,
+  .escuro,
+  .lua,
+  .zzz,
+  .dica {
+    transition: none;
+  }
+}

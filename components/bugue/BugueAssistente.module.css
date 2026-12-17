@@ -1,0 +1,53 @@
+/* O Bugue fica acima das janelas (z-index delas cresce a cada clique) e abaixo da barra de tarefas (90000) */
+.bugue {
+  position: absolute;
+  z-index: 80000;
+  cursor: grab;
+  touch-action: none; /* no celular, arrastar o Bugue não deve rolar a página */
+  /* quando ele "desliza" pro outro lado pra fugir do cursor */
+  transition:
+    left 0.5s ease,
+    top 0.5s ease;
+}
+
+.bugue:focus-visible {
+  outline: 2px dotted #000;
+  outline-offset: 2px;
+}
+
+/* arrastando: acompanha o mouse na hora (sem transição) */
+.arrastando {
+  cursor: grabbing;
+  transition: none;
+}
+
+/* Bugue colado no topo da tela: o balão vai pra BAIXO dele (e o rabinho vira pra cima) */
+.balaoAbaixo > div {
+  bottom: auto !important;
+  top: calc(100% + 10px);
+}
+
+.balaoAbaixo > div::before,
+.balaoAbaixo > div::after {
+  top: auto;
+  bottom: 100%;
+  border-top-color: transparent !important;
+}
+
+.balaoAbaixo > div::before {
+  border-width: 0 10px 12px;
+  border-bottom-color: #000;
+}
+
+.balaoAbaixo > div::after {
+  margin-top: 0;
+  margin-bottom: -1px;
+  border-width: 0 9px 11px;
+  border-bottom-color: #ffffe1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bugue {
+    transition: none;
+  }
+}

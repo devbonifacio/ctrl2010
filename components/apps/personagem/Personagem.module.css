@@ -1,0 +1,121 @@
+/* Janela Personagem: mesmo estilo cartoon da Escola (contorno azul-marinho grosso, sombra dura) */
+.app {
+  --v-azul: #1e8fff;
+  --v-azul-esc: #0a58d6;
+  --v-amarelo: #ffd814;
+  --v-laranja: #ff8a1f;
+  --v-vermelho: #ff4d3d;
+  --v-verde: #2fcf4a;
+  --contorno: #12306b;
+
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  grid-template-rows: 1fr auto;
+  gap: 10px;
+  height: 100%;
+  padding: 10px;
+  color: #1b1b1b;
+  font-size: 13px;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 27px, rgba(30, 143, 255, 0.13) 27px 28px),
+    #fffbe6;
+}
+
+/* ===== Esquerda: preview ===== */
+.preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
+  padding: 8px;
+  background: linear-gradient(#bfe6ff, #7cc4ff);
+  border: 3px solid var(--contorno);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 var(--contorno);
+}
+
+.ola {
+  margin: 0 0 2px;
+  font: 800 17px var(--fonte-menu);
+  color: var(--contorno);
+}
+
+.palco {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+/* "chão" embaixo do boneco */
+.pedestal {
+  width: 150px;
+  height: 16px;
+  margin-top: -12px;
+  border-radius: 50%;
+  background: radial-gradient(#3b8fd9, #1a5fae);
+  border: 2px solid var(--contorno);
+}
+
+.nome {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-weight: 700;
+}
+
+.nome input {
+  width: 130px;
+  padding: 3px 6px;
+  font: inherit;
+  color: #111;
+  background: #fff;
+  border: 2px solid var(--contorno);
+  border-radius: 6px;
+}
+
+.nome input:focus-visible {
+  outline: 3px solid var(--v-amarelo);
+}
+
+.erro {
+  min-height: 14px;
+  margin: 2px 0 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: #b3261e;
+}
+
+/* ===== Direita ===== */
+.direita {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* ===== Balão do Bugue (embaixo, ocupando as duas colunas) ===== */
+.fala {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 12px;
+  font-weight: 600;
+  background: var(--v-amarelo);
+  border: 3px solid var(--contorno);
+  border-radius: 14px;
+  box-shadow: 3px 3px 0 var(--contorno);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fala {
+    animation: quica 0.45s ease-out;
+  }
+}
+
+@keyframes quica {
+  0% { transform: translateY(8px); opacity: 0; }
+  70% { transform: translateY(-3px); opacity: 1; }
+  100% { transform: translateY(0); }
+}

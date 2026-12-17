@@ -1,0 +1,82 @@
+.tela {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  cursor: pointer;
+  outline: none;
+}
+
+.logo {
+  width: min(560px, 80vw);
+  height: auto;
+}
+
+/* Texto piscando, esperando o clique */
+.aviso {
+  color: #cfd8e3;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  animation: piscar 1.4s ease-in-out infinite;
+}
+
+@keyframes piscar {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Moldura da barra de carregamento */
+.barra {
+  width: 220px;
+  height: 18px;
+  border: 1px solid #9aa4b1;
+  border-radius: 4px;
+  padding: 2px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 0 8px rgba(43, 127, 212, 0.5);
+}
+
+/* Faixa com 3 blocos que anda da esquerda pra direita.
+   A animação roda 3 vezes (~3,6s) e, ao acabar, dispara onAnimationEnd. */
+.corredor {
+  display: flex;
+  gap: 3px;
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  animation: correr 1.2s linear 3 forwards;
+}
+
+.bloco {
+  width: 14px;
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, #9df07a 0%, #2f9e2f 50%, #1d7a1d 100%);
+}
+
+@keyframes correr {
+  from {
+    transform: translateX(-60px);
+  }
+  to {
+    transform: translateX(230px);
+  }
+}
+
+.rodape {
+  position: absolute;
+  bottom: 24px;
+  color: #6b7684;
+  font-size: 12px;
+}

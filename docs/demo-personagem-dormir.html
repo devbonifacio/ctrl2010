@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ctrl+2010 — Personagem e Ir Dormir</title>
+<meta name="claude:search" content="Demonstração interativa de um jogo nostálgico de programação no estilo de 2010. A pessoa personaliza um bonequinho (gênero, cabelo, roupa e cor de pele) numa janela no estilo Windows 7 dentro de um monitor CRT. O botão Ir Dormir afasta a câmera do monitor, mostra a escrivaninha com café e abajur, e puxar o fio do abajur apaga a luz e desliga o monitor.">
+<style>
+:root{color-scheme:dark;--azul:#1a5fae;--azul2:#2b7fd4;--janela:#d4d0c8;--sujo:#f5f5f0;--verde:#2f9e2f;--verde2:#9df07a;--tinta:#1b2330}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#05080f;overflow:hidden;font:14px/1.4 "Segoe UI",Tahoma,Verdana,sans-serif;color:var(--tinta)}
+#palco{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0}
+#camera{position:absolute;inset:0;transform-origin:0 0;transition:transform 2.2s cubic-bezier(.6,0,.25,1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="palco"><div id="camera">
+
+<style>
+#sala{position:absolute;inset:0}
+.vapor{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:0;animation:sobe 3.2s ease-in infinite}
+.vapor:nth-of-type(2){animation-delay:1.1s}.vapor:nth-of-type(3){animation-delay:2.1s}
+@keyframes sobe{0%{opacity:0;transform:translateY(10px)}30%{opacity:.35}100%{opacity:0;transform:translateY(-60px)}}
+</style>
+<!-- ======= Quarto do personagem ======= -->
+<svg id="sala" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="parede" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4a6b"/><stop offset="1" stop-color="#2a3650"/></linearGradient>
+    <linearGradient id="madeira" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a34"/><stop offset="1" stop-color="#5c3a1e"/></linearGradient>
+    <linearGradient id="bege" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe9d8"/><stop offset="1" stop-color="#c3bba2"/></linearGradient>
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1736"/><stop offset="1" stop-color="#23356a"/></linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#parede)"/>
+  <!-- poster na parede -->
+  <g transform="translate(1290,90) rotate(3)"><rect width="190" height="250" fill="#e8e1cc"/><rect x="14" y="14" width="162" height="150" fill="#1a5fae"/><text x="95" y="105" text-anchor="middle" font-family="Consolas,monospace" font-size="40" font-weight="700" fill="#fff">&lt;/&gt;</text><text x="95" y="200" text-anchor="middle" font-family="Tahoma" font-size="20" font-weight="700" fill="#333">HELLO</text><text x="95" y="226" text-anchor="middle" font-family="Tahoma" font-size="20" font-weight="700" fill="#333">WORLD</text></g>
+  <!-- janela com lua -->
+  <g transform="translate(110,80)">
+    <rect width="330" height="300" fill="url(#ceu)"/>
+    <circle cx="235" cy="85" r="38" fill="#f4f1d6"/><circle cx="251" cy="74" r="34" fill="#16234b" opacity=".9"/>
+    <g fill="#fff"><circle cx="60" cy="60" r="2"/><circle cx="120" cy="40" r="1.5"/><circle cx="90" cy="130" r="1.8"/><circle cx="290" cy="190" r="1.5"/><circle cx="170" cy="170" r="1.2"/></g>
+    <path d="M0 240 L60 205 L110 225 L170 190 L230 215 L330 185 L330 300 L0 300Z" fill="#0a1128"/>
+    <g fill="#ffd27a" opacity=".8"><rect x="70" y="250" width="8" height="10"/><rect x="190" y="230" width="8" height="10"/><rect x="260" y="245" width="8" height="10"/></g>
+    <rect width="330" height="300" fill="none" stroke="#e9e4d6" stroke-width="16"/>
+    <path d="M165 0 V300 M0 150 H330" stroke="#e9e4d6" stroke-width="10"/>
+  </g>
+  <!-- escrivaninha -->
+  <rect x="0" y="560" width="1600" height="30" fill="#9b6a40"/>
+  <rect x="0" y="590" width="1600" height="310" fill="url(#madeira)"/>
+  <!-- monitor CRT bege -->
+  <path d="M560 470 L1040 470 L1010 520 L590 520Z" fill="#b8b096"/>
+  <rect x="700" y="510" width="200" height="28" fill="#aaa287"/>
+  <rect x="640" y="534" width="320" height="34" rx="8" fill="url(#bege)" stroke="#8c856e" stroke-width="3"/>
+  <rect x="560" y="120" width="480" height="370" rx="26" fill="url(#bege)" stroke="#8c856e" stroke-width="4"/>
+  <rect x="592" y="152" width="416" height="322" rx="18" fill="#57534a"/>
+  <rect x="608" y="170" width="384" height="288" rx="6" fill="#0a0d0b"/>
+  <circle cx="1000" cy="476" r="5" id="led" fill="#3cff5a"/>
+  <rect x="600" y="472" width="34" height="9" rx="3" fill="#aaa287"/>
+  <!-- teclado -->
+  <path d="M590 640 L1010 640 L1030 700 L570 700Z" fill="#e4dcc6" stroke="#8c856e" stroke-width="3"/>
+  <g fill="#cfc7ae" stroke="#9c947c"><rect x="600" y="650" width="400" height="12" rx="2"/><rect x="595" y="666" width="410" height="12" rx="2"/><rect x="590" y="682" width="420" height="12" rx="2"/></g>
+  <!-- mouse + mousepad -->
+  <rect x="1060" y="630" width="170" height="110" rx="10" fill="#1f3f73"/>
+  <path d="M1140 650 q30 0 30 34 q0 34 -30 34 q-30 0 -30 -34 q0 -34 30 -34z" fill="#e4dcc6" stroke="#8c856e" stroke-width="3"/>
+  <path d="M1140 650 V676 M1110 676 H1170" stroke="#8c856e" stroke-width="2"/>
+  <path d="M1140 650 Q1135 620 1100 600 Q1060 585 1020 610" fill="none" stroke="#6b6552" stroke-width="4"/>
+  <!-- caneca de café -->
+  <g transform="translate(400,500)">
+    <path class="vapor" d="M30 0 q-12 -20 0 -38 q12 -18 0 -36"/>
+    <path class="vapor" d="M52 4 q-12 -20 0 -38 q12 -18 0 -36"/>
+    <path class="vapor" d="M74 0 q-12 -20 0 -38 q12 -18 0 -36"/>
+    <path d="M100 32 q42 0 42 34 q0 34 -42 34" fill="none" stroke="#c94a3d" stroke-width="14"/>
+    <rect x="0" y="12" width="110" height="118" rx="14" fill="#d95446"/>
+    <ellipse cx="55" cy="14" rx="55" ry="12" fill="#e9675a"/><ellipse cx="55" cy="16" rx="46" ry="8" fill="#3b2314"/>
+    <text x="55" y="86" text-anchor="middle" font-family="Consolas,monospace" font-size="22" font-weight="700" fill="#fff">{ }</text>
+  </g>
+  <!-- pilha de livros -->
+  <g transform="translate(160,470)"><rect x="0" y="60" width="190" height="30" fill="#2f6e4a"/><rect x="12" y="30" width="170" height="30" fill="#b03a2e"/><rect x="6" y="0" width="180" height="30" fill="#24456e"/><text x="95" y="21" text-anchor="middle" font-family="Tahoma" font-size="15" font-weight="700" fill="#e8e1cc">HTML &amp; CSS</text><text x="97" y="51" text-anchor="middle" font-family="Tahoma" font-size="15" font-weight="700" fill="#e8e1cc">JAVASCRIPT</text></g>
+  <!-- abajur -->
+  <g id="abajur">
+    <ellipse cx="1330" cy="560" rx="80" ry="16" fill="#3a3a3a"/>
+    <rect x="1322" y="300" width="16" height="262" fill="#5a5a5a"/>
+    <path d="M1240 330 L1420 330 L1375 220 L1285 220Z" fill="#f2d48a" stroke="#c9a85a" stroke-width="4"/>
+    <ellipse cx="1330" cy="330" rx="90" ry="12" fill="#e6c370"/>
+  </g>
+  <!-- Bugue em cima do monitor -->
+  <g id="bugue" transform="translate(800,92)">
+    <path d="M-10 -14 Q-22 -40 -36 -42 M10 -14 Q22 -40 36 -42" stroke="#1f6e1f" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="-36" cy="-42" r="6" fill="#ffd23f"/><circle cx="36" cy="-42" r="6" fill="#ffd23f"/>
+    <ellipse cx="0" cy="10" rx="30" ry="26" fill="#4cc24c" stroke="#1f6e1f" stroke-width="3"/>
+    <g id="olhosAbertos"><circle cx="-11" cy="4" r="9" fill="#fff"/><circle cx="11" cy="4" r="9" fill="#fff"/><circle cx="-9" cy="6" r="4.5" fill="#111"/><circle cx="13" cy="6" r="4.5" fill="#111"/></g>
+    <g id="olhosFechados" style="display:none" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"><path d="M-18 6 Q-11 11 -4 6"/><path d="M4 6 Q11 11 18 6"/></g>
+    <path d="M-8 20 Q0 26 8 20" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
+
+<style>
+#tela{position:absolute;left:608px;top:170px;width:1024px;height:768px;transform:scale(.375);transform-origin:0 0;overflow:hidden;border-radius:14px;background:#000}
+#conteudo{position:absolute;inset:0;transform-origin:50% 50%}
+#conteudo.desligando{animation:crtOff .7s ease-in forwards}
+#conteudo.ligando{animation:crtOn .6s ease-out}
+@keyframes crtOff{0%{transform:scale(1);filter:brightness(1)}45%{transform:scale(1,.006);filter:brightness(4)}75%{transform:scale(.02,.006);filter:brightness(6)}100%{transform:scale(0,0);filter:brightness(0)}}
+@keyframes crtOn{0%{transform:scale(.02,.006);filter:brightness(5)}50%{transform:scale(1,.006)}100%{transform:scale(1);filter:brightness(1)}}
+#tela::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.12) 2px 4px),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.45))}
+.desktop{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#4c9be6,#1a5fae 55%,#0b3166)}
+.barra{position:absolute;left:0;right:0;bottom:0;height:44px;background:linear-gradient(rgba(170,205,240,.55),rgba(40,80,140,.75));border-top:1px solid rgba(255,255,255,.6);display:flex;align-items:center;gap:10px;padding:0 10px;color:#fff}
+.orb{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#bff3a6,#2f9e2f 60%,#145214);border:2px solid rgba(255,255,255,.7);box-shadow:0 0 10px rgba(157,240,122,.6)}
+.tarefa{height:34px;padding:0 14px;display:flex;align-items:center;border-radius:4px;background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.5);font-weight:600}
+.relogio{margin-left:auto;font-size:13px;text-align:center;line-height:1.1}
+.btn{font:inherit;cursor:pointer;border-radius:4px;border:1px solid #707070;background:linear-gradient(#f6f6f6,#dcdcdc 50%,#cfcfcf 51%,#e4e4e4);padding:8px 18px;color:#111}
+.btn:hover{border-color:#3c7fb1;background:linear-gradient(#eaf6fd,#d9f0fc 50%,#bee6fd 51%,#a7d9f5)}
+.btn:focus-visible{outline:2px dotted #111;outline-offset:2px}
+#dormir{display:flex;gap:8px;align-items:center;font-weight:700;background:linear-gradient(#5a6fa8,#2b3a6b 50%,#1f2b52 51%,#34477e);color:#fff;border-color:#9fb4e8;height:36px}
+#dormir:hover{background:linear-gradient(#7a8fcc,#3b4e8c 50%,#2a3a70 51%,#4a5fa0)}
+</style>
+<!-- ======= Tela do monitor (o jogo) ======= -->
+<div id="tela"><div id="conteudo">
+  <div class="desktop">
+
+<style>
+.win{position:absolute;left:32px;top:24px;right:32px;bottom:64px;background:var(--janela);border-radius:8px 8px 4px 4px;box-shadow:0 10px 30px rgba(0,0,0,.5);border:1px solid #3c5a80;display:flex;flex-direction:column;overflow:hidden}
+.titulo{height:34px;display:flex;align-items:center;padding:0 10px;color:#fff;font-weight:700;background:linear-gradient(rgba(140,190,240,.95),rgba(40,95,170,.95))}
+.titulo span{margin-left:8px;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.tbtn{margin-left:4px;width:28px;height:20px;border-radius:3px;border:1px solid rgba(255,255,255,.7);background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.15));font-size:12px;color:#fff;display:grid;place-items:center}
+.tbtn.x{width:44px;background:linear-gradient(#e88,#c33 50%,#a11 51%,#d55)}
+.corpo{flex:1;display:grid;grid-template-columns:340px 1fr;gap:12px;padding:12px}
+.preview{background:linear-gradient(#e9f3fb,#b9d6ef);border:1px solid #8aa;border-radius:6px;display:flex;flex-direction:column;align-items:center;padding:12px;position:relative}
+.preview svg{width:250px;height:400px}
+.pedestal{width:220px;height:26px;border-radius:50%;background:radial-gradient(#9cc7ee,#5d8fc2);margin-top:-30px}
+.ola{font-size:20px;font-weight:700;color:#0a246a;margin:4px 0 6px}
+.nomeL{display:flex;gap:6px;align-items:center;margin-top:10px;font-size:14px}
+.nomeL input{font:inherit;font-size:16px;color:#111;padding:4px 8px;width:170px;border:1px solid #7a7a7a;background:#fff}
+.painel{display:flex;flex-direction:column;background:var(--sujo);border:1px solid #8a8a8a;border-radius:4px;overflow:hidden}
+.abas{display:flex;gap:2px;padding:8px 8px 0;background:var(--janela)}
+.aba{font:inherit;font-size:15px;cursor:pointer;padding:8px 18px;border:1px solid #8a8a8a;border-bottom:0;border-radius:5px 5px 0 0;background:linear-gradient(#f2f2f2,#d6d6d6);color:#222}
+.aba[aria-selected=true]{background:var(--sujo);font-weight:700;position:relative;top:1px}
+.grade{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px;align-content:start;overflow:auto}
+.tile{cursor:pointer;border:1px solid #9aa;border-radius:6px;background:linear-gradient(#fff,#e6eef5);display:flex;flex-direction:column;align-items:center;padding:6px 4px 8px;font:inherit;font-size:14px;font-weight:600;color:#1b2330}
+.tile:hover{border-color:#3c7fb1;background:linear-gradient(#f2fbff,#cfeafc)}
+.tile[aria-pressed=true]{border:2px solid #2b7fd4;background:linear-gradient(#e2f2ff,#a9d6fb);box-shadow:0 0 0 2px #fff inset}
+.tile svg{width:100px;height:110px}
+.cor{width:70px;height:70px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #888;margin:16px 0 10px}
+.dica{display:flex;gap:10px;align-items:center;padding:8px 12px;border-top:1px solid #bbb;background:#ffffe1;font-size:14px}
+.dica b{color:#1f6e1f}
+</style>
+    <div class="win" role="dialog" aria-label="Personagem">
+      <div class="titulo"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="7" r="5" fill="#ffd9a8"/><rect x="4" y="12" width="12" height="7" rx="3" fill="#2f9e2f"/></svg><span>Personagem.exe — Meu Boneco</span><div style="margin-left:auto;display:flex"><div class="tbtn">_</div><div class="tbtn">□</div><div class="tbtn x">x</div></div></div>
+      <div class="corpo">
+        <div class="preview">
+          <div class="ola" id="ola"></div>
+          <div id="boneco"></div>
+          <div class="pedestal"></div>
+          <label class="nomeL">Nome: <input id="nome" maxlength="16" value="Boni"></label>
+        </div>
+        <div class="painel">
+          <div class="abas" role="tablist" id="abas"></div>
+          <div class="grade" id="grade"></div>
+          <div class="dica"><svg width="34" height="30" viewBox="-36 -48 72 80"><ellipse cx="0" cy="10" rx="30" ry="26" fill="#4cc24c" stroke="#1f6e1f" stroke-width="4"/><circle cx="-11" cy="4" r="9" fill="#fff"/><circle cx="11" cy="4" r="9" fill="#fff"/><circle cx="-9" cy="6" r="4.5" fill="#111"/><circle cx="13" cy="6" r="4.5" fill="#111"/><path d="M-10 -14 Q-22 -40 -30 -42 M10 -14 Q22 -40 30 -42" stroke="#1f6e1f" stroke-width="4" fill="none"/></svg><span id="falaBugue"></span></div>
+        </div>
+      </div>
+    </div>
+
+<style>
+#confirmar{position:absolute;inset:0;background:rgba(0,0,0,.35);display:none;place-items:center}
+#confirmar.on{display:grid}
+.caixa{width:440px;background:var(--janela);border:1px solid #3c5a80;border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.6);overflow:hidden}
+.caixa .msg{display:flex;gap:14px;padding:18px;background:#fff;font-size:16px;align-items:center}
+.caixa .acoes{display:flex;justify-content:flex-end;gap:8px;padding:12px}
+</style>
+    <div id="confirmar" role="alertdialog" aria-label="Ir dormir">
+      <div class="caixa">
+        <div class="titulo"><span>JanelaOS 7</span></div>
+        <div class="msg"><svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#2b3a6b"/><path d="M30 10a14 14 0 1 0 8 22a12 12 0 1 1-8-22z" fill="#f4f1d6"/></svg><div><b>Deseja mesmo ir dormir?</b><br>Seu progresso já foi salvo.</div></div>
+        <div class="acoes"><button class="btn" id="sim">Ir Dormir</button><button class="btn" id="nao">Cancelar</button></div>
+      </div>
+    </div>
+
+    <div class="barra">
+      <div class="orb" aria-hidden="true"></div>
+      <div class="tarefa">Personagem.exe</div>
+      <button class="btn" id="dormir"><svg width="18" height="18" viewBox="0 0 48 48"><path d="M30 6a18 18 0 1 0 12 30a16 16 0 1 1-12-30z" fill="#f4f1d6"/></svg>Ir Dormir</button>
+      <div class="relogio" id="relogio"></div>
+    </div>
+  </div>
+</div></div>
+
+<style>
+#luz{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 1330px 380px,rgba(255,214,130,.5),rgba(255,200,110,.12) 380px,transparent 700px);mix-blend-mode:screen;transition:opacity .25s}
+#escuro{position:absolute;inset:0;pointer-events:none;background:#030616;opacity:0;transition:opacity 1.2s}
+#lua{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.6s;background:radial-gradient(ellipse 340px 300px at 275px 230px,rgba(150,180,255,.35),transparent 70%),linear-gradient(105deg,transparent 22%,rgba(140,170,255,.10) 30%,transparent 48%)}
+#fio{position:absolute;left:1368px;top:330px;width:40px;height:140px;cursor:grab;touch-action:none;display:flex;flex-direction:column;align-items:center}
+#fio .linha{width:3px;flex:1;background:#d9c08a}
+#fio .bolinha{width:18px;height:26px;border-radius:9px;background:radial-gradient(circle at 35% 30%,#fff3c9,#c9a85a);border:2px solid #8a7040}
+#fio:focus-visible{outline:3px dotted #fff}
+#dicaFio{position:absolute;left:1420px;top:410px;color:#fff;font-size:24px;font-weight:700;text-shadow:0 2px 6px #000;opacity:0;transition:opacity .5s;pointer-events:none;width:170px}
+#dicaFio.on{opacity:1;animation:pisca 1.2s ease-in-out infinite}
+@keyframes pisca{50%{transform:translateY(8px)}}
+#zzz{position:absolute;left:840px;top:20px;font:700 40px Tahoma,sans-serif;color:#cfe3ff;opacity:0;transition:opacity 1s}
+#zzz span{display:inline-block;animation:z 2.4s ease-in-out infinite}
+#zzz span:nth-child(2){animation-delay:.4s;font-size:30px}#zzz span:nth-child(3){animation-delay:.8s;font-size:22px}
+@keyframes z{50%{transform:translateY(-12px)}}
+</style>
+<div id="luz"></div>
+<div id="escuro"></div>
+<div id="lua"></div>
+<div id="zzz"><span>Z</span><span>z</span><span>z</span></div>
+<div id="fio" tabindex="0" role="button" aria-label="Puxar o fio do abajur"><div class="linha"></div><div class="bolinha"></div></div>
+<div id="dicaFio">Puxe o fio do abajur ↓</div>
+</div></div>
+
+<style>
+#fim{position:fixed;left:0;right:0;bottom:7%;text-align:center;color:#e8eeff;opacity:0;pointer-events:none;transition:opacity 1.5s}
+#fim.on{opacity:1;pointer-events:auto}
+#fim h1{font:700 clamp(26px,4vw,46px)/1.1 "Segoe UI",Tahoma,sans-serif;margin:0 0 6px;text-shadow:0 2px 12px #000}
+#fim p{margin:0 0 16px;font-size:17px;color:#b9c6ea}
+#fim .btn{font-size:16px;padding:10px 26px}
+</style>
+<div id="fim"><h1 id="boaNoite"></h1><p id="ateAmanha"></p><button class="btn" id="acordar">Acordar e ligar o PC</button></div>
+
+<script>
+{
+/* ================== Dados de personalização ================== */
+const PELES=[["Clara","#f6d2b0"],["Média","#e0a878"],["Morena","#b97a4a"],["Morena escura","#8a5530"],["Negra","#5c3720"]];
+const CABELOS=[["curto","Curto"],["topete","Topete"],["black","Black power"],["longo","Longo"],["coque","Coque"]];
+const CORES_CAB=["#1c1410","#5a3418","#b57a2e","#e8c06a"];
+const ROUPAS=[["lenhador","Lenhador"],["fazenda","Homem da fazenda"],["terno","De terno"],["pijama","Pijama"],["arrumado","Arrumado"],["desajeitado","Desajeitado"]];
+const ABAS=[["genero","Gênero"],["cabelo","Cabelo"],["roupa","Roupa"],["pele","Pele"]];
+
+let est={g:"m",cabelo:"curto",corCab:0,roupa:"arrumado",pele:2,nome:"Boni",aba:"genero"};
+try{Object.assign(est,JSON.parse(localStorage.getItem("ctrl2010-boneco")||"{}"))}catch(e){}
+const salvar=()=>{try{localStorage.setItem("ctrl2010-boneco",JSON.stringify(est))}catch(e){}};
+
+/* ================== Desenho do boneco (SVG em camadas) ================== */
+const DEFS=`<defs>
+<pattern id="xadrez" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#b3261e"/><rect width="16" height="5" y="5" fill="#1a1a1a" opacity=".75"/><rect width="5" height="16" x="5" fill="#1a1a1a" opacity=".6"/></pattern>
+<pattern id="estrelas" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#9cc7ff"/><circle cx="5" cy="5" r="2.2" fill="#fff"/><circle cx="15" cy="14" r="1.6" fill="#fff8c0"/></pattern>
+</defs>`;
+
+function boneco(o,vb="0 0 200 320"){
+  const pele=PELES[o.pele][1], cab=CORES_CAB[o.corCab], f=o.g==="f";
+  const oL=f?58:52, oR=f?142:148;               // ombros (menina um pouco mais estreita)
+  let s=`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${DEFS}`;
+  // cabelo de trás
+  if(o.cabelo==="black") s+=`<circle cx="100" cy="58" r="52" fill="${cab}"/>`;
+  if(o.cabelo==="longo") s+=`<path d="M62 58 Q58 140 76 152 L124 152 Q142 140 138 58Z" fill="${cab}"/>`;
+  if(o.cabelo==="coque") s+=`<circle cx="100" cy="24" r="15" fill="${cab}"/>`;
+  s+=roupa(o.roupa,pele,oL,oR,f);
+  // pescoço e cabeça
+  s+=`<rect x="90" y="96" width="20" height="20" fill="${pele}"/>
+  <circle cx="64" cy="70" r="7" fill="${pele}"/><circle cx="136" cy="70" r="7" fill="${pele}"/>
+  <circle cx="100" cy="66" r="36" fill="${pele}"/>
+  <circle cx="86" cy="68" r="4.5" fill="#1a1a1a"/><circle cx="114" cy="68" r="4.5" fill="#1a1a1a"/>
+  <circle cx="87.5" cy="66.5" r="1.4" fill="#fff"/><circle cx="115.5" cy="66.5" r="1.4" fill="#fff"/>
+  <path d="M88 84 Q100 93 112 84" stroke="#5a2d1a" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  if(f) s+=`<path d="M80 63 l-4 -4 M84 61 l-2 -5 M120 63 l4 -4 M116 61 l2 -5" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/><circle cx="78" cy="80" r="5" fill="#e0607a" opacity=".35"/><circle cx="122" cy="80" r="5" fill="#e0607a" opacity=".35"/>`;
+  else s+=`<path d="M79 58 h13 M108 58 h13" stroke="${cab}" stroke-width="4" stroke-linecap="round"/>`;
+  // cabelo da frente
+  const frente={
+    curto:`M64 64 Q64 26 100 26 Q136 26 136 64 Q128 44 100 42 Q72 44 64 64Z`,
+    topete:`M64 64 Q64 30 100 30 Q136 30 136 64 Q128 46 100 44 Q72 46 64 64Z M82 36 Q90 8 124 18 Q110 26 106 38Z`,
+    black:`M60 66 Q58 20 100 18 Q142 20 140 66 Q130 42 100 40 Q70 42 60 66Z`,
+    longo:`M62 70 Q58 26 100 26 Q142 26 138 70 Q132 46 112 40 Q96 52 70 50 Q64 58 62 70Z`,
+    coque:`M64 62 Q64 30 100 30 Q136 30 136 62 Q128 46 100 44 Q72 46 64 62Z`};
+  s+=`<path d="${frente[o.cabelo]}" fill="${cab}"/>`;
+  if(o.roupa==="fazenda") s+=`<path d="M72 40 Q74 8 100 8 Q126 8 128 40Z" fill="#e2c06b" stroke="#b8963f" stroke-width="2"/><rect x="72" y="30" width="56" height="8" fill="#8b5a2b"/><ellipse cx="100" cy="40" rx="60" ry="10" fill="#e8c874" stroke="#b8963f" stroke-width="2"/>`;
+  if(o.roupa==="desajeitado") s+=`<path d="M70 40 l-8 -10 M130 38 l9 -9 M100 28 l2 -12" stroke="${cab}" stroke-width="5" stroke-linecap="round"/>`;
+  return s+`</svg>`;
+}
+
+function roupa(r,pele,oL,oR,f){
+  const C={ // camisa, calça, sapato, manga comprida?
+    lenhador:["url(#xadrez)","#3b5b8c","#6b3e1f"],
+    fazenda:["#f2e6c9","#3d6db3","#7a4a22"],
+    terno:["#2b2f3a","#2b2f3a","#111"],
+    pijama:["url(#estrelas)","url(#estrelas)","#7fb0ff"],
+    arrumado:["#2e9e6b","#c8b48a","#f4f4f4"],
+    desajeitado:["#7a7f87","#3f3f3f","#d33"]}[r];
+  const largo=r==="desajeitado"?8:0, baixo=r==="desajeitado"?232:212;
+  const pL=f?74:70, pR=f?126:130;
+  let s="";
+  // pernas
+  if(r==="desajeitado"){
+    s+=`<rect x="${pL}" y="205" width="${98-pL}" height="85" fill="${pele}"/><rect x="102" y="205" width="${pR-102}" height="85" fill="${pele}"/>
+    <rect x="${pL-2}" y="205" width="${100-pL}" height="48" fill="${C[1]}"/><rect x="100" y="205" width="${pR-98}" height="48" fill="${C[1]}"/>
+    <rect x="${pL}" y="262" width="${98-pL}" height="24" fill="#fff"/>`;
+  } else {
+    s+=`<rect x="${pL}" y="205" width="${98-pL}" height="85" fill="${C[1]}"/><rect x="102" y="205" width="${pR-102}" height="85" fill="${C[1]}"/>`;
+  }
+  // sapatos
+  const sapR=r==="desajeitado"?"#2b62c9":C[2], botas=r==="lenhador"||r==="fazenda";
+  s+=`<rect x="${pL-6}" y="${botas?272:284}" width="${104-pL}" height="${botas?28:16}" rx="6" fill="${C[2]}"/>
+      <rect x="98" y="${botas?272:284}" width="${pR-92}" height="${botas?28:16}" rx="6" fill="${sapR}"/>`;
+  if(r==="pijama") s+=`<ellipse cx="${(pL+98)/2-3}" cy="292" rx="20" ry="9" fill="#ffd1e0"/><ellipse cx="${(102+pR)/2+3}" cy="292" rx="20" ry="9" fill="#ffd1e0"/>`;
+  // mangas + mãos
+  const mL=oL-largo, mR=oR+largo, curta=r==="arrumado";
+  s+=`<rect x="${mL-20}" y="116" width="22" height="${curta?40:84}" rx="10" fill="${C[0]}"/>
+      <rect x="${mR-2}" y="116" width="22" height="${curta?40:84}" rx="10" fill="${C[0]}"/>`;
+  if(curta) s+=`<rect x="${mL-18}" y="150" width="18" height="52" rx="9" fill="${pele}"/><rect x="${mR}" y="150" width="18" height="52" rx="9" fill="${pele}"/>`;
+  s+=`<circle cx="${mL-9}" cy="206" r="10" fill="${pele}"/><circle cx="${mR+9}" cy="206" r="10" fill="${pele}"/>`;
+  // tronco
+  s+=`<path d="M${mL} 128 Q${mL} 112 ${mL+14} 112 L${mR-14} 112 Q${mR} 112 ${mR} 128 L${mR-2} ${baixo} L${mL+2} ${baixo}Z" fill="${C[0]}"/>`;
+  if(r==="fazenda") s+=`<rect x="72" y="150" width="56" height="62" rx="4" fill="${C[1]}"/><path d="M74 150 L64 114 M126 150 L136 114" stroke="${C[1]}" stroke-width="9"/><circle cx="78" cy="156" r="3.5" fill="#e8c874"/><circle cx="122" cy="156" r="3.5" fill="#e8c874"/>`;
+  if(r==="terno") s+=`<path d="M86 112 L100 160 L114 112Z" fill="#fff"/><path d="M96 118 L104 118 L106 150 L100 160 L94 150Z" fill="#c62828"/><path d="M86 112 L100 160 L84 140Z M114 112 L100 160 L116 140Z" fill="#1d2029"/><circle cx="100" cy="178" r="3" fill="#555"/><circle cx="100" cy="194" r="3" fill="#555"/>`;
+  if(r==="arrumado") s+=`<path d="M84 112 L100 126 L116 112 L110 108 L100 116 L90 108Z" fill="#247f56"/><circle cx="100" cy="134" r="2.5" fill="#fff"/><rect x="${mL+2}" y="202" width="${mR-mL-4}" height="8" fill="#4a3320"/><rect x="95" y="202" width="10" height="8" fill="#c9a85a"/>`;
+  if(r==="lenhador") s+=`<path d="M88 112 L100 128 L112 112" fill="none" stroke="#1a1a1a" stroke-width="3"/>`;
+  if(r==="pijama") s+=`<path d="M88 112 L100 126 L112 112" fill="none" stroke="#fff" stroke-width="4"/><circle cx="100" cy="150" r="3" fill="#fff"/><circle cx="100" cy="172" r="3" fill="#fff"/>`;
+  if(r==="desajeitado") s+=`<path d="M78 112 Q100 140 122 112" fill="none" stroke="#5d626a" stroke-width="6"/><path d="M92 128 l-2 22 M108 128 l2 18" stroke="#ddd" stroke-width="3"/><ellipse cx="116" cy="182" rx="9" ry="6" fill="#6b4a2a" opacity=".7"/><rect x="${mL+6}" y="160" width="${mR-mL-12}" height="34" rx="6" fill="#6c7179"/>`;
+  return s;
+}
+
+/* ================== Interface ================== */
+const $=i=>document.getElementById(i);
+const artigo=()=>est.g==="f"?"a":"o";
+function render(){
+  $("boneco").innerHTML=boneco(est);
+  $("ola").textContent=`Olá, ${est.g==="f"?"programadora":"programador"}!`;
+  $("falaBugue").innerHTML=`<b>Bugue:</b> ${est.g==="f"?"Ficou estilosa demais!":"Ficou estiloso demais!"} Pront${artigo()} pra codar? ⌨`;
+  $("abas").innerHTML=ABAS.map(([id,t])=>`<button class="aba" role="tab" data-aba="${id}" aria-selected="${est.aba===id}">${t}</button>`).join("");
+  let h="";
+  if(est.aba==="genero") h=[["m","Menino"],["f","Menina"]].map(([g,t])=>tile("g",g,t,boneco({...est,g,cabelo:g==="f"?"longo":"curto"},"40 0 120 320"))).join("");
+  if(est.aba==="cabelo") h=CABELOS.map(([c,t])=>tile("cabelo",c,t,boneco({...est,cabelo:c,roupa:"arrumado"},"40 0 120 130"))).join("")
+      +CORES_CAB.map((c,i)=>`<button class="tile" data-k="corCab" data-v="${i}" aria-pressed="${est.corCab===i}"><span class="cor" style="background:${c}"></span>Cor ${i+1}</button>`).join("");
+  if(est.aba==="roupa") h=ROUPAS.map(([r,t])=>tile("roupa",r,t,boneco({...est,roupa:r},"20 0 160 310"))).join("");
+  if(est.aba==="pele") h=PELES.map(([t,c],i)=>`<button class="tile" data-k="pele" data-v="${i}" aria-pressed="${est.pele===i}"><span class="cor" style="background:${c}"></span>${t}</button>`).join("");
+  $("grade").innerHTML=h;
+}
+function tile(k,v,t,svg){return `<button class="tile" data-k="${k}" data-v="${v}" aria-pressed="${est[k]===v}">${svg}${t}</button>`}
+
+$("abas").addEventListener("click",e=>{const b=e.target.closest("[data-aba]");if(!b)return;est.aba=b.dataset.aba;som.tic();render();salvar()});
+$("grade").addEventListener("click",e=>{
+  const b=e.target.closest("[data-k]");if(!b)return;
+  const k=b.dataset.k; let v=b.dataset.v;
+  if(k==="corCab"||k==="pele") v=+v;
+  est[k]=v;
+  if(k==="g") est.cabelo=v==="f"?"longo":"curto"; // o jogo sabe o gênero e troca o cabelo padrão
+  som.tic();render();salvar();
+});
+$("nome").value=est.nome;
+$("nome").addEventListener("input",e=>{est.nome=e.target.value.trim()||"Dev";salvar()});
+const relogio=()=>{const d=new Date();$("relogio").innerHTML=d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+"<br>"+d.toLocaleDateString("pt-BR").replace(/\d{4}$/,"2010")};
+relogio();setInterval(relogio,15000);
+
+/* ================== Sons (Web Audio, originais) ================== */
+let ctx;
+const ac=()=>ctx||(ctx=new (window.AudioContext||window.webkitAudioContext)());
+function tom(f,d,tipo="sine",v=.15,f2){try{const a=ac(),o=a.createOscillator(),g=a.createGain();o.type=tipo;o.frequency.setValueAtTime(f,a.currentTime);if(f2)o.frequency.exponentialRampToValueAtTime(f2,a.currentTime+d);g.gain.setValueAtTime(v,a.currentTime);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+d);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+d)}catch(e){}}
+const som={
+  tic:()=>tom(1800,.04,"square",.04),
+  plim:()=>{tom(880,.25,"sine",.12);setTimeout(()=>tom(1320,.35,"sine",.1),120)},
+  fio:()=>{tom(2400,.03,"square",.08);setTimeout(()=>tom(900,.05,"square",.08),70)},
+  crtOff:()=>{tom(15000,.5,"sine",.03,9000);tom(140,.35,"triangle",.25,40)},
+  crtOn:()=>{tom(60,.3,"triangle",.2,180);tom(9000,.6,"sine",.03,15000)}
+};
+
+/* ================== Câmera: dentro do monitor x quarto ================== */
+const Z=900/288, CAM_DENTRO=`translate(${800-Z*800}px,${450-Z*314}px) scale(${Z})`;
+function ajustar(){const k=Math.min(innerWidth/1600,innerHeight/900);$("palco").style.transform=`translate(${(innerWidth-1600*k)/2}px,${(innerHeight-900*k)/2}px) scale(${k})`}
+addEventListener("resize",ajustar);ajustar();
+const cam=$("camera");cam.style.transition="none";cam.style.transform=CAM_DENTRO;cam.offsetWidth;cam.style.transition="";
+
+let fase="jogo";
+$("dormir").onclick=()=>{som.plim();$("confirmar").classList.add("on")};
+$("nao").onclick=()=>{som.tic();$("confirmar").classList.remove("on")};
+$("sim").onclick=()=>{
+  som.tic();$("confirmar").classList.remove("on");
+  fase="saindo";
+  $("camera").style.transform="none";                    // a câmera "sai" do monitor e mostra a mesa
+  setTimeout(()=>{fase="mesa";$("dicaFio").classList.add("on")},2300);
+};
+
+// puxar o fio: clique, tecla ou arrastar pra baixo
+let y0=null;
+const fio=$("fio");
+fio.addEventListener("pointerdown",e=>{y0=e.clientY;fio.setPointerCapture(e.pointerId);fio.style.cursor="grabbing"});
+fio.addEventListener("pointermove",e=>{if(y0===null)return;const dy=Math.max(0,Math.min(60,(e.clientY-y0)/parseFloat(getComputedStyle($("palco")).transform.split(",")[3]||1)));fio.style.transform=`translateY(${dy}px)`});
+fio.addEventListener("pointerup",()=>{y0=null;fio.style.cursor="grab";puxar()});
+fio.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();puxar()}});
+
+function puxar(){
+  fio.animate([{transform:fio.style.transform||"translateY(0)"},{transform:"translateY(46px)"},{transform:"translateY(-6px)"},{transform:"translateY(0)"}],{duration:450,easing:"ease-out"});
+  fio.style.transform="";
+  if(fase==="mesa") dormir();
+  else if(fase==="noite") som.fio();
+}
+function dormir(){
+  fase="noite";som.fio();
+  $("dicaFio").classList.remove("on");
+  $("luz").style.opacity=0;                                // apaga o abajur
+  setTimeout(()=>{som.crtOff();$("conteudo").classList.remove("ligando");$("conteudo").classList.add("desligando");$("led").setAttribute("fill","#4a2a10")},350);
+  setTimeout(()=>{$("escuro").style.opacity=.72;$("lua").style.opacity=1;$("zzz").style.opacity=1;$("olhosAbertos").style.display="none";$("olhosFechados").style.display=""},900);
+  setTimeout(()=>{$("boaNoite").textContent=`Boa noite, ${est.nome}!`;$("ateAmanha").textContent=`Bom descanso, ${est.g==="f"?"programadora":"programador"}. Amanhã tem mais código.`;$("fim").classList.add("on")},2000);
+}
+$("acordar").onclick=()=>{
+  $("fim").classList.remove("on");
+  $("luz").style.opacity=1;som.fio();
+  $("escuro").style.opacity=0;$("lua").style.opacity=0;$("zzz").style.opacity=0;$("olhosAbertos").style.display="";$("olhosFechados").style.display="none";
+  setTimeout(()=>{som.crtOn();$("led").setAttribute("fill","#3cff5a");$("conteudo").classList.remove("desligando");$("conteudo").classList.add("ligando")},500);
+  setTimeout(()=>{$("camera").style.transform=CAM_DENTRO;fase="jogo"},1300);
+};
+
+render();
+window.claude?.hot?.snapshot?.(()=>est);
+}
+</script>
+</body>
+</html>

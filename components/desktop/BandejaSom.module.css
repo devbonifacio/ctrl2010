@@ -1,0 +1,14 @@
+.botao {
+  height: 100%;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.8));
+}
+
+.botao:hover {
+  background: rgba(255, 255, 255, 0.2);
+}

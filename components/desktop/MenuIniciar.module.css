@@ -1,0 +1,119 @@
+/* Menu Iniciar: abre em cima do orb, no estilo vidro azul + painel claro do Windows 7 */
+.menu {
+  position: absolute;
+  left: 4px;
+  bottom: 42px;
+  width: 420px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr auto;
+  padding: 6px 6px 0;
+  background: linear-gradient(to bottom, #6fa8e6, #1f5fae 60%, #144a8f);
+  border: 1px solid #0d3d78;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 0 -4px 22px rgba(0, 0, 0, 0.55);
+  animation: abrirMenu 0.14s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu {
+    animation: none;
+  }
+}
+
+@keyframes abrirMenu {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.programas {
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #8aa4c4;
+  border-radius: 5px 0 0 0;
+}
+
+.lugares {
+  padding: 6px;
+  background: linear-gradient(#e4f0fc, #c4dcf5);
+  border: 1px solid #8aa4c4;
+  border-left: 0;
+  border-radius: 0 5px 0 0;
+}
+
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px;
+  font: 13px var(--fonte-ui);
+  color: #1b1b1b;
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+
+.item:hover,
+.item:focus-visible {
+  outline: none;
+  background: linear-gradient(#eaf6fd, #bee6fd);
+  border-color: #7da2ce;
+}
+
+/* Foto + nome do jogador, igual ao topo do menu do Windows 7 */
+.usuario {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 4px 10px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #9db8d8;
+}
+
+.nome {
+  font: 800 16px var(--fonte-menu);
+  color: #0a246a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rodape {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  padding: 6px 4px;
+}
+
+.dormir {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px 4px 8px;
+  font: 700 13px var(--fonte-ui);
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(#5a6fa8, #2b3a6b 50%, #1f2b52 51%, #34477e);
+  border: 1px solid #9fb4e8;
+  border-radius: 4px;
+}
+
+.dormir:hover,
+.dormir:focus-visible {
+  outline: none;
+  background: linear-gradient(#7a8fcc, #3b4e8c 50%, #2a3a70 51%, #4a5fa0);
+}

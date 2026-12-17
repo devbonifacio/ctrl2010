@@ -1,0 +1,13 @@
+.caixa {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.aviso {
+  color: var(--conteudo-suave);
+  font-size: 14px;
+}

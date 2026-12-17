@@ -1,0 +1,14 @@
+/* Cobre a tela toda MENOS os 40px da barra de tarefas.
+   overflow:hidden impede a janela de passar por cima da barra; pointer-events:none
+   deixa o clique "atravessar" a área vazia e chegar nos ícones lá embaixo. */
+.area {
+  position: absolute;
+  inset: 0 0 40px 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* As janelas, ao contrário da área, recebem cliques normalmente */
+.area > * {
+  pointer-events: auto;
+}
